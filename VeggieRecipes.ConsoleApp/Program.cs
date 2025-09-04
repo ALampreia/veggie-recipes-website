@@ -91,15 +91,20 @@ namespace VeggieRecipes.ConsoleApp
 
 
             //    -----------------Add / Update / Delete-------------------- -
-            //User x = new User();
+            //Recipe x = new Recipe();
+            //Category RecipeCategory = new Category();
+            //User user = new User();
+            //Difficulty RecipeDifficulty = new Difficulty();
 
-            //x.FirstName = "jose";
-            //x.LastName = "marcos";
-            //x.Username = "jmarcos";
-            //x.Password = "1234";
-            //x.Email = "jose@email.com";
+            //x.Title = "Newtest";
+            //x.RecipeDifficulty.Id = 2;
+            //x.RecipeCategory.Id = 2;
+            //x.PrepMethod = "adsasda";
+            //x.PrepTime = 23;
+            //x.UserId.Id = 8;
 
-            //UserService.Add(x);
+            //RecipeRepo.AddTestingAuditable(x);
+
 
 
             //    -------------login-------------- -
@@ -112,16 +117,16 @@ namespace VeggieRecipes.ConsoleApp
 
             //user = UserService.Login(user.Username, user.Password);
 
-            List<Recipe> recipes = new List<Recipe>();
-            
-            recipes = RecipeService.GetThreeRandomRecipe();
+            //List<Recipe> recipes = new List<Recipe>();
 
-          
-            foreach(var recipe in recipes)
-            {
-            Console.WriteLine(recipe.Title);
+            //recipes = RecipeService.GetThreeRandomRecipe();
 
-            }
+
+            //foreach(var recipe in recipes)
+            //{
+            //Console.WriteLine(recipe.Title);
+
+            //}
 
 
 

@@ -1,4 +1,5 @@
 ﻿using Microsoft.Data.SqlClient;
+using Microsoft.Extensions.Configuration;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -12,7 +13,11 @@ namespace VeggieRecipes.Data.IngredientRepository
 {
     public class IngredientRepository : IIngredientRepository
     {
-        private readonly string _connectionString = @"Server=ANDRE\SQLEXPRESS;Database=final;Trusted_Connection=True;Integrated Security=True;TrustServerCertificate=True;";
+        private readonly string _connectionString;
+        public IngredientRepository(IConfiguration configuration)
+        {
+            _connectionString = configuration.GetConnectionString("DefaultConnection");
+        }
         public List<Ingredient> GetAll()
         {
             List<Ingredient> ingredients = new List<Ingredient>();

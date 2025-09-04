@@ -1,4 +1,5 @@
 ﻿using Microsoft.Data.SqlClient;
+using Microsoft.Extensions.Configuration;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -11,7 +12,11 @@ namespace VeggieRecipes.Data.MesuramentRepository
 {
     public class MesuramentRepository : IMesuramentRepository
     {
-        private readonly string _connectionString = @"Server=ANDRE\SQLEXPRESS;Database=final;Trusted_Connection=True;Integrated Security=True;TrustServerCertificate=True;";
+        private readonly string _connectionString;
+        public MesuramentRepository(IConfiguration configuration)
+        {
+            _connectionString = configuration.GetConnectionString("DefaultConnection");
+        }
         public List<Mesurament> GetAll()
         {
             List<Mesurament> mesuraments = new List<Mesurament>();

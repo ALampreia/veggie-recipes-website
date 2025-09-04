@@ -22,7 +22,7 @@
                 <div class="row container-fluid">
                     <div class="col-lg-6 pt-2 pb-1">
 
-                        <input asp-for="Recipe.Id" type="hidden" name="id" value="@Model.Recipe.Id"> 
+                        <input asp-for="Recipe.Id" type="hidden" name="id" value="@Model.Recipe.Id">
                         <input asp-for="Recipe.UserId.Id" type="hidden" name="userId" value="@Model.Recipe.UserId.Id" />
                         <div class="container py-1">
                             <label for="title" class="form-label">Recipe Name:</label>
@@ -86,7 +86,9 @@
                             </div>
                         }
                         <div class="container py-1">
-                            <a class="btn btn-outline-secondary" asp-area="" asp-page="/AmountIngredients/Edit" asp-route-id="@Model.Recipe.Id">Add ingredients</a>
+                            @*<a class="btn btn-outline-secondary" type="submit" asp-area="" asp-page="/AmountIngredients/Edit" asp-route-id="@Model.Recipe.Id">Add ingredients</a>
+                            *@
+                            <button class="btn btn-outline-secondary" type="submit" asp-route-id="@Model.Recipe.Id">Add ingredients</button>
                         </div>
                     </div>
                     <div class="col-lg-6 pt-2 pb-1">

@@ -1,4 +1,5 @@
 ﻿using Microsoft.Data.SqlClient;
+using Microsoft.Extensions.Configuration;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -11,8 +12,11 @@ namespace VeggieRecipes.Data.DifficultyRepository
 {
     public class DifficultyRepository : IDifficultyRepository
     {
-        private readonly string _connectionString = @"Server=ANDRE\SQLEXPRESS;Database=final;Trusted_Connection=True;Integrated Security=True;TrustServerCertificate=True;";
-
+        private readonly string _connectionString;
+        public DifficultyRepository(IConfiguration configuration)
+        {
+            _connectionString = configuration.GetConnectionString("DefaultConnection");
+        }
         public List<Difficulty> GetAll()
         {
             List<Difficulty> difficulties = new List<Difficulty>();

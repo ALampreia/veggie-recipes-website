@@ -70,7 +70,7 @@ namespace VeggieRecipe.WebApp.Pages.Ratings
 
             RatingService.Update(rating);
 
-            return Redirect("/Ratings/ListAll");                  
+            return RedirectToPage("/Recipes/ListById", new { id = rating.RecipeId.Id });
         }
         private void GetSessionUser()
         {

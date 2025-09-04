@@ -66,7 +66,7 @@ namespace VeggieRecipe.WebApp.Pages.Ratings
             }
         }
 
-        public IActionResult OnPost()
+        public IActionResult OnPost(int id)
         {
             Rating rating = new Rating();
             rating.UserId = new User();
@@ -81,7 +81,7 @@ namespace VeggieRecipe.WebApp.Pages.Ratings
             RatingService.Add(rating);
 
 
-            return Redirect("/Recipes/ListAll");
+            return RedirectToPage("/Recipes/ListById", new { id = rating.RecipeId.Id });
 
 
         }

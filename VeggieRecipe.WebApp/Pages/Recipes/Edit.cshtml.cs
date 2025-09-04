@@ -53,7 +53,7 @@ namespace VeggieRecipe.WebApp.Pages.Recipes
             recipe.RecipeDifficulty.Id = Convert.ToInt32(Request.Form["difficulty"]);
 
             RecipeService.Update(recipe);
-            return RedirectToPage("/AmountIngredients/Edit");
+            return RedirectToPage("/AmountIngredients/Edit", new { id = recipe.Id });
             //try
             //{
             //}

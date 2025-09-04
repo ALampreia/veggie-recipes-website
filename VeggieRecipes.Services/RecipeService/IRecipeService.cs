@@ -19,6 +19,7 @@ namespace VeggieRecipes.Services.RecipeService
         int GetMaxRecipeId();
         List<Recipe> GetThreeRandomRecipe();
         List<Recipe> GetRecipesByBlockedStatus(string filterOption);
+        Recipe Add(Recipe entity);
         Recipe UpdateRecipeBlockStatus(Recipe entity, bool isBlocked);
     }
 }

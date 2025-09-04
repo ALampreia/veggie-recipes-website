@@ -1,5 +1,6 @@
 ﻿using Azure.Core;
 using Microsoft.Data.SqlClient;
+using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
 using System;
 using System.Collections.Generic;
@@ -15,7 +16,11 @@ namespace VeggieRecipes.Data.RatingRepository
 {
     public class RatingRepository : IRatingRepository
     {
-        private readonly string _connectionString = @"Server=ANDRE\SQLEXPRESS;Database=final;Trusted_Connection=True;Integrated Security=True;TrustServerCertificate=True;";
+        private readonly string _connectionString;
+        public RatingRepository(IConfiguration configuration)
+        {
+            _connectionString = configuration.GetConnectionString("DefaultConnection");
+        }
         private IUserRepository _userRepo;
         private IRecipeRepository _recipeRepo;
 

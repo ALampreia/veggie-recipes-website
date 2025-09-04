@@ -1,4 +1,5 @@
 ﻿using Microsoft.Data.SqlClient;
+using Microsoft.Extensions.Configuration;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -16,7 +17,11 @@ namespace VeggieRecipes.Data.RecipeRepository
 {
     public class RecipeRepository : IRecipeRepository
     {
-        private readonly string _connectionString = @"Server=ANDRE\SQLEXPRESS;Database=final;Trusted_Connection=True;Integrated Security=True;TrustServerCertificate=True;";
+        private readonly string _connectionString;
+        public RecipeRepository(IConfiguration configuration)
+        {
+            _connectionString = configuration.GetConnectionString("DefaultConnection");
+        }
         private IUserRepository _userRepo;
         private IDifficultyRepository _difficultyRepo;
         private ICategoryRepository _categoryRepo;
@@ -90,6 +95,13 @@ namespace VeggieRecipes.Data.RecipeRepository
                             recipe.RecipeCategory.Id = Convert.ToInt32(reader["categoryID"]);
                             recipe.RecipeDifficulty.Id = Convert.ToInt32(reader["difficultyID"]);
                             recipe.IsBlocked = Convert.ToBoolean(reader["blocked"]);
+                            recipe.CreatedBy = Convert.ToString(reader["createdBy"]);
+                            if (reader["createdDate"] is not null && reader["updatedDate"] is not null)
+                            {
+                            recipe.CreatedDate = Convert.ToDateTime(reader["createdDate"]);
+                            recipe.UpdatedDate = Convert.ToDateTime(reader["updatedDate"]);
+                            }
+                            recipe.UpdatedBy = Convert.ToString(reader["updatedBy"]);
                         }
                     }
                 }
@@ -412,11 +424,35 @@ namespace VeggieRecipes.Data.RecipeRepository
             }
             return Recipes;
         }
+        //public Recipe Add(Recipe entity)
+        //{
+        //    using (SqlConnection con = new SqlConnection(_connectionString))
+        //    {
+        //        string query = "INSERT INTO Recipe(userId, categoryID, difficultyID, title, preparationMethod, preparationTime, blocked) VALUES (@userId, @recipeCategory, @recipeDifficulty, @title, @prepMethod, @prepTime, @isBlocked); ";
+
+        //        using (SqlCommand cmd = new SqlCommand(query, con))
+        //        {
+        //            if (con.State != ConnectionState.Open)
+        //                con.Open();
+
+        //            cmd.Parameters.AddWithValue("@userId", entity.UserId.Id);
+        //            cmd.Parameters.AddWithValue("@recipeCategory", entity.RecipeCategory.Id);
+        //            cmd.Parameters.AddWithValue("@recipeDifficulty", entity.RecipeDifficulty.Id);
+        //            cmd.Parameters.AddWithValue("@title", entity.Title);
+        //            cmd.Parameters.AddWithValue("@prepMethod", entity.PrepMethod);
+        //            cmd.Parameters.AddWithValue("@prepTime", entity.PrepTime);
+        //            cmd.Parameters.AddWithValue("@isBlocked", entity.IsBlocked);
+
+        //            cmd.ExecuteNonQuery();
+        //        }
+        //    }
+        //    return entity;
+        //}
         public Recipe Add(Recipe entity)
         {
             using (SqlConnection con = new SqlConnection(_connectionString))
             {
-                string query = "INSERT INTO Recipe(userId, categoryID, difficultyID, title, preparationMethod, preparationTime, blocked) VALUES (@userId, @recipeCategory, @recipeDifficulty, @title, @prepMethod, @prepTime, @isBlocked); ";
+                string query = "INSERT INTO Recipe(userId, categoryID, difficultyID, title, preparationMethod, preparationTime, blocked, createdBy, createdDate, updatedBy, updatedDate) VALUES (@userId, @recipeCategory, @recipeDifficulty, @title, @prepMethod, @prepTime, @isBlocked, @createdBy, @createdDate, @updatedBy, @updatedDate); ";
 
                 using (SqlCommand cmd = new SqlCommand(query, con))
                 {
@@ -430,6 +466,10 @@ namespace VeggieRecipes.Data.RecipeRepository
                     cmd.Parameters.AddWithValue("@prepMethod", entity.PrepMethod);
                     cmd.Parameters.AddWithValue("@prepTime", entity.PrepTime);
                     cmd.Parameters.AddWithValue("@isBlocked", entity.IsBlocked);
+                    cmd.Parameters.AddWithValue("@createdBy", entity.UserId.Username);
+                    cmd.Parameters.AddWithValue("@createdDate", DateTime.UtcNow);
+                    cmd.Parameters.AddWithValue("@updatedBy", entity.UserId.Username);
+                    cmd.Parameters.AddWithValue("@updatedDate", DateTime.UtcNow);
 
                     cmd.ExecuteNonQuery();
                 }

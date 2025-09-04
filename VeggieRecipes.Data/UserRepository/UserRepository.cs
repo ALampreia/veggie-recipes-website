@@ -1,5 +1,6 @@
 ﻿using Azure.Identity;
 using Microsoft.Data.SqlClient;
+using Microsoft.Extensions.Configuration;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -13,7 +14,11 @@ namespace VeggieRecipes.Data.UserRepository
 {
     public class UserRepository : IUserRepository
     {
-        private readonly string _connectionString = @"Server=ANDRE\SQLEXPRESS;Database=final;Trusted_Connection=True;Integrated Security=True;TrustServerCertificate=True;";
+        private readonly string _connectionString;
+        public UserRepository(IConfiguration configuration)
+        {
+            _connectionString = configuration.GetConnectionString("DefaultConnection");
+        }
         public List<User> GetAll()
         {
             List<User> users = new List<User>();

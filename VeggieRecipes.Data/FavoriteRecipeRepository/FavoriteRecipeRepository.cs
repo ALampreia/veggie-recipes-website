@@ -1,4 +1,5 @@
 ﻿using Microsoft.Data.SqlClient;
+using Microsoft.Extensions.Configuration;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -13,7 +14,11 @@ namespace VeggieRecipes.Data.FavoriteRecipeRepository
 {
     public class FavoriteRecipeRepository : IFavoriteRecipeRepository
     {
-        private readonly string _connectionString = @"Server=ANDRE\SQLEXPRESS;Database=final;Trusted_Connection=True;Integrated Security=True;TrustServerCertificate=True;";
+        private readonly string _connectionString;
+        public FavoriteRecipeRepository(IConfiguration configuration)
+        {
+            _connectionString = configuration.GetConnectionString("DefaultConnection");
+        }
         private IUserRepository _userRepo;
         private IRecipeRepository _recipeRepo;
 

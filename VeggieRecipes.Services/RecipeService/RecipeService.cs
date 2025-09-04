@@ -54,6 +54,10 @@ namespace VeggieRecipes.Services.RecipeService
         //    //    throw new CustomException("invalid.");
         //    //}
         //}
+        //public Recipe Add(Recipe entity)
+        //{
+        //    return _recipeRepository.Add(entity);
+        //}
         public Recipe Add(Recipe entity)
         {
             return _recipeRepository.Add(entity);
